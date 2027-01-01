@@ -17,6 +17,16 @@ The checks below were performed on the reviewed source package using the origina
 | Classifier and matched controls | The 24 validation thresholds, 24 classification rows, 240 calibration bins, 4,608 matched reconstruction scores, 256 summaries and 384 paired rows matched the corresponding archived tables. |
 | Figures | All 15 paper figures were rendered from the archived measurements and reproduced scores. The PDF page dimensions matched and the raster comparisons at 1.5× scale showed zero pixel differences. The supplementary calibration plot was also generated. The timing plot used archived measurements. |
 
+## Submission proof
+
+The figure replay in the table above refers to original artwork at commit 8daaa774dcc83a74dba60f3631e0be90cf62472b. The subsequent proof is a layout-only pass using PyMuPDF 1.28.0 and licensed Times New Roman. It reads the original PDF streams, preserves the source plots, and writes separate files. Input and output PDF byte hashes may differ across renderers and dates. The script checks the expected text structure and the full original label multiset.
+
+- Figure 6 identifies the SPE9 minimum BHP (1,000 psia) and enlarges the labels. The Norne floor of 60 bara is below the two displayed pressure ranges.
+- Figures 8, 9 and 12 enlarge small labels. Figure 10 uses larger switch-day labels and a leader at day 851. Figure 11 preserves matrix values and bar lengths while reducing the visual weight of the fills.
+- Figure 13 separates panels and reduces marker and cap sizes. It retains the position of every marker relative to its own axes and both endpoints of each seed range.
+
+The proof was compared with the archived manuscript figures. All original labels were retained. Vector paths for trajectories and uncertainty bands were checked against those originals. The matrix values, bar widths, marker positions relative to panel axes and seed-range endpoints were checked separately. This typography pass uses the frozen figures, without a new simulation, training run or evaluation.
+
 ## Study input checks
 
 The two schedule files were compared with their frozen designs and their Sobol rate assignments were independently regenerated. The 2,000 SPE9 rows and 96 Norne rows matched. The four Norne operating intervals were checked against the historical control schedule and the ECL 2014.2 summary. The calculation used eight positive historical targets and 34 producing summary records per target well. Quantiles were evaluated in double precision.

@@ -76,6 +76,14 @@ $env:BHP_FONT_DIR = (Join-Path $env:WINDIR 'Fonts')
 
 The plotting scripts require licensed Times New Roman regular, bold, italic and bold italic files. See `work/figures/` for the 15 main figures and underlying tables, and `work/supplement/` for calibration, thresholds, matched comparisons and paired intervals. `figures/render.py prepare` regenerates the data and `figures/render.py draw` renders the figures separately.
 
+### Submission figures
+
+The original scientific code and inputs are pinned at [8daaa77](https://github.com/zengyongxin0817-a11y/dual-tcn-bhp/commit/8daaa774dcc83a74dba60f3631e0be90cf62472b). The submission proof uses a separate vector editing step after the original plotting commands. To reproduce that step, supply the original Matplotlib PDFs in the first directory. Run it once on the original files, with a separate output directory.
+
+    & $py figures/submission_proof.py work/figures work/submission_figures --font (Join-Path $env:BHP_FONT_DIR 'times.ttf')
+
+The script writes revised PDFs and 600 dpi PNG previews for Figs. 6, 8, 9, 10, 11, 12 and 13. Use the other eight PDFs directly from the original rendering. The input is the vector artwork, so editing a set of existing original PDFs requires neither model fitting nor simulation. See [the scope of the checks](REPRODUCIBILITY.md#submission-proof).
+
 ## Study design and implementation
 
 | Reservoir | Predicted wells | Days | Training budgets | Validation | Test | Pressure |
