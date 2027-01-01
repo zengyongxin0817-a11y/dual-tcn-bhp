@@ -23,8 +23,3 @@ __pycache__/
 .env*
 .DS_Store
 Thumbs.db
-
-# Research inputs supplied separately by the authors
-/design/input/
-/design/scalers_8.json
-/design/benchmark.json

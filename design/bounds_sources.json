@@ -1,0 +1,22 @@
+{
+  "source": "https://github.com/OPM/opm-tests/tree/2035476062f9c776687d679671f417fb1b5318c6/norne",
+  "purpose": "Provenance of the four Norne rate intervals. These files are not required to run the experiment.",
+  "files": {
+    "INCLUDE/BC0407_HIST01122006.SCH": "ed9f581dfd9e1678b2e36856f2155bdca6004d30b023c93d5ef3444c56fdf1e4",
+    "ECL.2014.2/NORNE_ATW2013.SMSPEC": "01d93a726c6fa8d2f166f4c4c59a7b9e5e37249df872b4ded7eddaa9b7db70ea",
+    "ECL.2014.2/NORNE_ATW2013.UNSMRY": "96aeaab7c4406af7a360a7bb3f3f9b378c27acaa4fe840de8926b5fbb3d246bf"
+  },
+  "digests": "SHA-256",
+  "units": "Sm3/day",
+  "history": {
+    "start": "2004-01-01",
+    "end_exclusive": "2004-07-01",
+    "field": "positive WCONHIST oil targets"
+  },
+  "reference": {
+    "start": "2004-01-01",
+    "days": 180,
+    "selection": "WOPR > 10 Sm3/day and WBHP > 1 bar"
+  },
+  "operation": "Intersection of the two separate linear 10th to 90th percentile intervals, per target well. Use double precision before computing the quantiles."
+}

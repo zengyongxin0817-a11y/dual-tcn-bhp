@@ -1,6 +1,6 @@
 # Reproducibility record
 
-The checks below were performed on the reviewed source package using the original experiment archives. The private repository retains the same scientific programs. It adds a standalone checksum check and separates five local study inputs from the tracked files. Use [DATA_SOURCES.md](DATA_SOURCES.md) for access and [README.md](README.md) for commands.
+The checks below were performed on the reviewed source package using the original experiment archives. The repository contains the same scientific programs and the five study inputs. See [DATA_SOURCES.md](DATA_SOURCES.md) for provenance and [README.md](README.md) for commands.
 
 ## What was checked
 
@@ -17,6 +17,12 @@ The checks below were performed on the reviewed source package using the origina
 | Classifier and matched controls | The 24 validation thresholds, 24 classification rows, 240 calibration bins, 4,608 matched reconstruction scores, 256 summaries and 384 paired rows matched the corresponding archived tables. |
 | Figures | All 15 paper figures were rendered from the archived measurements and reproduced scores. The PDF page dimensions matched and the raster comparisons at 1.5× scale showed zero pixel differences. The supplementary calibration plot was also generated. The timing plot used archived measurements. |
 
+## Study input checks
+
+The two schedule files were compared with their frozen designs and their Sobol rate assignments were independently regenerated. The 2,000 SPE9 rows and 96 Norne rows matched. The four Norne operating intervals were checked against the historical control schedule and the ECL 2014.2 summary. The calculation used eight positive historical targets and 34 producing summary records per target well. Quantiles were evaluated in double precision.
+
+The two sets of training-only feature means and standard deviations match the saved eight-schedule fits. The benchmark contains eight aggregate metrics per reservoir and method. All 32 values were recomputed from the archived scores. No test labels or individual predictions are included. The [five input hashes](design/STUDY_INPUTS.sha256) identify the exact files used for this check.
+
 ## Interpretation
 
 The primary pressure metric uses well-days under native fine-grid oil-rate control. The evaluation computes an error for each schedule and seed, then averages with equal weights. The 96 independent schedules are the sampling units for the main comparisons. Predictions at different training budgets or seeds are repeated evaluations of those schedules.
@@ -25,8 +31,8 @@ The BHP classifier is evaluated against native fine-grid modes. The primary mode
 
 ## Limits and local verification
 
-The archive review did not rerun the Norne 187-report history or all 608 coarse and fine forecasts from scratch. It did not refit every budget and seed. The refit checks used the existing simulation outputs. The prediction replay used archived weights. The source repository supplies code for the full workflow, while the external study files and upstream data must be obtained separately.
+The archive review did not rerun the Norne 187-report history or all 608 coarse and fine forecasts from scratch. It did not refit every budget and seed. The refit checks used the existing simulation outputs. The prediction replay used archived weights. The full workflow retrieves upstream reservoir files and installs the specified dependencies. The five study inputs are included. No archived simulator output or fitted model is required as a starting point.
 
 The original CPU training environment used Python 3.10.11, PyTorch 2.11.0+cpu, NumPy 2.2.6, SciPy 1.15.3 and pandas 2.3.3. The Norne static calculations used Python 3.12.16 and the versions in `requirements-static.txt`. Using the training environment for these calculations changed the least significant digits. The original static environment restored the archived file hashes. The graphics replay used Matplotlib 3.10.8, PyMuPDF 1.28.0 and locally installed Times New Roman fonts.
 
-Run `python check_repository.py` to verify the checkout. Add `--inputs` once the study files are available. The quick test in `src/verify.py` checks synthetic inputs and generated plans. After the full workflow, `python src/verify.py --results` checks the aggregate benchmark and the direction of the pressure improvement for each held-out schedule. It does not establish that every regenerated weight or output is identical. Runtime depends on hardware, compilation, thread settings and batch starts.
+Run `python check_repository.py --inputs` to verify the checkout and the five frozen study inputs. The quick test in `src/verify.py` checks synthetic inputs and generated plans. After the full workflow, `python src/verify.py --results` checks the aggregate benchmark and the direction of the pressure improvement for each held-out schedule. It does not establish that every regenerated weight or output is identical. Runtime depends on hardware, compilation, thread settings and batch starts.

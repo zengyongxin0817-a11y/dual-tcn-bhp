@@ -1,8 +1,8 @@
 # Data provenance and rights
 
-This repository contains the scientific code, dependency manifests, source references and checksums. The five study-specific inputs are supplied separately to authorized users. Reservoir decks, simulator source code, fonts, trained weights, field history, daily reports, test labels and predictions are excluded.
+This repository contains the scientific code, dependency manifests, source references and checksums. The five study-specific inputs are included in the checkout. Reservoir decks, simulator source code, fonts, trained weights, field history, daily reports, test labels and predictions are excluded.
 
-## Inputs
+## Reservoir inputs for the simulations
 
 The seven URLs and SHA-256 digests in [sources.json](design/sources.json) are the download specification. Download with `python src/fetch.py` or supply a local mirror with the same relative paths using `python src/fetch.py --local <mirror>`. The script checks the original bytes, including the NOHYST archive, and extracts the model under `work/inputs/`. Use a fresh work directory if a download or extraction was interrupted.
 
@@ -10,24 +10,32 @@ The seven URLs and SHA-256 digests in [sources.json](design/sources.json) are th
 * Norne uses the SPE ATW 2013 NOHYST variant in [GeoEnergyIO.jl v1.2.3, Artifacts.toml](https://github.com/sintefmath/GeoEnergyIO.jl/blob/v1.2.3/Artifacts.toml), artifact `norne_nohyst`, tree `3c00109c0605d68efb151f3d4d94c8305fd30a06`. The deck is read through JutulDarcy. The historical restart at 1 July 2004 is reconstructed from 187 reports. Do not substitute a different Norne deck.
 * [OPM/opm-tests, Norne](https://github.com/OPM/opm-tests/tree/2035476062f9c776687d679671f417fb1b5318c6/norne) supplies the fault include and legacy EGRID/INIT files for the static topology, region and non-neighbor connection checks. The legacy simulator's production predictions are not used as training or test labels.
 
-## Study inputs supplied separately
+## Study inputs in the repository
 
-For the exact experiment, request the five files below from the study authors. An authorized user with the original review package can extract just these paths from its top-level directory into the checkout. Preserve the original bytes and verify them with `python check_repository.py --inputs`. The entries in [LOCAL_INPUTS.sha256](LOCAL_INPUTS.sha256) identify the exact versions. The paths are ignored by Git.
+The files below are sufficient to regenerate the production designs, reproduce the eight-schedule normalization and check the main metrics. The [study checksums](design/STUDY_INPUTS.sha256) match the frozen files. Run `python check_repository.py --inputs` before generating plans.
 
-| Local path | Purpose |
+| File | Origin and use |
 | --- | --- |
-| `design/input/S.csv` | Original 16 SPE9 schedule designs, which the generator assigns to training and validation. |
-| `design/input/N.csv` | Eight original Norne training schedules for the four target wells. |
-| `design/input/bounds.csv` | Four well-specific rate ranges derived from the historical operating envelope. These values are study inputs. |
-| `design/scalers_8.json` | Training-only means and standard deviations for the eight-schedule legacy fits, used after checking the recomputed statistics. |
-| `design/benchmark.json` | Aggregate reference metrics for the optional post-run result check. Never used in training or prediction. |
+| [S.csv](design/input/S.csv) | The original 16 SPE9 schedules, 25 producers and five stages per producer. A scrambled 125-dimensional Sobol design with seed 12032026 assigns the 16 rate levels between 100 and 1,500 STB/d. The eight training and eight validation schedules are selected in the generator. |
+| [N.csv](design/input/N.csv) | The first eight Norne training schedules, four producers and three 60-day stages. A scrambled 12-dimensional Sobol design with seed 2026120501 samples the middle half of each rate interval. Values are rounded to six decimal places in Sm³/d. |
+| [bounds.csv](design/input/bounds.csv) | Four study-specific Norne rate intervals, derived from the public benchmark controls and ECL 2014.2 summaries. The table holds only the endpoints. |
+| [scalers_8.json](design/scalers_8.json) | Training-only means and population standard deviations for the 16 features in the original eight-schedule fits. The code recomputes and checks the statistics before using the archived values to preserve rounding. |
+| [benchmark.json](design/benchmark.json) | Eight aggregate metrics for each reservoir and method at the primary budgets. The values are computed from the held-out scores after averaging over seeds and schedules. This file is used only for post-run checks. |
 
-The first three files suffice for schedule generation. The saved normalization statistics are required for the eight-schedule training branch. The reference metrics are needed only for `src/verify.py --results`. These inputs cannot be recovered from the checksums alone.
+[The generator](design/generate.py) extends the original designs using the frozen seeds, verifies the splits and checks all five generated plan hashes. No further private file is needed.
 
-## Attribution and release review
+## How the Norne rate intervals were derived
 
-The headers in SPE9_CP.DATA, NORNE_NOHYST.DATA and FAULT_JUN_05.INC identify **Copyright (C) 2015 Statoil**. They refer to the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) for the database and the [Database Contents License 1.0](https://opendatacommons.org/licenses/dbcl/1-0/) for individual contents. See also the [OPM dataset notes](https://opm-project.org/?page_id=559). Retain the source notices. A software package license does not determine the terms for the data it reads.
+The source is the [OPM Norne benchmark at the pinned revision](https://github.com/OPM/opm-tests/tree/2035476062f9c776687d679671f417fb1b5318c6/norne). The [provenance record](design/bounds_sources.json) identifies the historical schedule, the ECL 2014.2 summary files and their SHA-256 hashes. These three files document the design basis. They are not additional runtime inputs.
 
-Before any public release, review the attribution and share-alike conditions for the proposed use, including access to any derivative database and the notice required for produced works. The deck headers do not establish separate permission to redistribute each legacy binary reference file. This repository links to the upstream files and checks their hashes locally.
+For each target well, use positive oil targets from `WCONHIST` between 1 January 2004 inclusive and 1 July 2004 exclusive. Separately, take the first 180 calendar days beginning 1 January 2004 in the ECL 2014.2 output. Keep producing rows with WOPR above 10 Sm³/d and WBHP above 1 bar. Compute the linear 10th and 90th percentiles of each series in double precision. The lower endpoint is the larger of the two 10th percentiles. The upper endpoint is the smaller of the two 90th percentiles. All four intervals were checked against the frozen design.
 
-The authors must confirm rights to release the study code and any associated inputs, including derived rate ranges and aggregate statistics. Check relevant third-party notices and obtain approval for a code license before changing visibility. No new license is assigned here. Keep the study inputs and the generated `work/` directory outside version control.
+The ECL summary is a simulator reference used to set the design range. The prediction targets come from the study's fine-grid simulations. The reference binary files, historical records and individual simulator results are not redistributed.
+
+## Rights and attribution
+
+The [MIT license](LICENSE) covers the author's original software and its documentation. Python and Julia dependencies are installed from their own distributions and retain their licenses. Fonts are supplied by the user under their own terms.
+
+SPE9_CP.DATA, NORNE_NOHYST.DATA, BC0407_HIST01122006.SCH and FAULT_JUN_05.INC identify **Copyright (C) 2015 Statoil**. The model databases are available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) with individual contents under the [Database Contents License 1.0](https://opendatacommons.org/licenses/dbcl/1-0/). See the [OPM dataset notes](https://opm-project.org/?page_id=559). The linked model files retain their original notices.
+
+The [study data notice](design/NOTICE.md) specifies the terms for the author's data. The tables and the code for the transformations are supplied in machine-readable form. When reusing the data, retain the source and license notices, follow the ODbL share-alike and access terms for derivative databases, and include the attribution notice with produced works where applicable. The study does not grant separate redistribution rights for the upstream simulator binaries or reference files.

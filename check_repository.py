@@ -12,7 +12,7 @@ def check(manifest):
         expected, name = line.split("  ", 1)
         path = ROOT / name
         if not path.is_file():
-            raise SystemExit(f"Missing {name}. See DATA_SOURCES.md for input requirements.")
+            raise SystemExit(f"Missing {name}. Check the repository checkout.")
         if sha256(path.read_bytes()).hexdigest() != expected:
             raise SystemExit(f"SHA-256 mismatch: {name}")
         count += 1
@@ -21,8 +21,8 @@ def check(manifest):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--inputs", action="store_true", help="also check the five local study files")
+    parser.add_argument("--inputs", action="store_true", help="also check the five study inputs against the frozen reference hashes")
     args = parser.parse_args()
     check("SHA256SUMS")
     if args.inputs:
-        check("LOCAL_INPUTS.sha256")
+        check("design/STUDY_INPUTS.sha256")
