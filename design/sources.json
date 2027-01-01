@@ -1,0 +1,30 @@
+{
+  "spe9/SPE9_CP.DATA": [
+    "https://raw.githubusercontent.com/OPM/opm-tests/cae00057db5ca85159428c5fcd5e51d21ae0dcac/spe9/SPE9_CP.DATA",
+    "69e2a458a489b02518ec20afa8b17ee7cd11db4750310a1ff462ea31f757c69c"
+  ],
+  "spe9/SPE9.GRDECL": [
+    "https://raw.githubusercontent.com/OPM/opm-tests/cae00057db5ca85159428c5fcd5e51d21ae0dcac/spe9/SPE9.GRDECL",
+    "20a5840737d9f8e67f4c0bb21a5aa53f1f956750339e171d81c624ab81415e31"
+  ],
+  "spe9/PERMVALUES.DATA": [
+    "https://raw.githubusercontent.com/OPM/opm-tests/cae00057db5ca85159428c5fcd5e51d21ae0dcac/spe9/PERMVALUES.DATA",
+    "355dfe63d2ee7bd8f420701319a1dc55ff4a9c472700687dfb0551fa3b77e381"
+  ],
+  "opm/norne/INCLUDE/FAULT/FAULT_JUN_05.INC": [
+    "https://raw.githubusercontent.com/OPM/opm-tests/2035476062f9c776687d679671f417fb1b5318c6/norne/INCLUDE/FAULT/FAULT_JUN_05.INC",
+    "46cdf7f90bf5e8829ac85d3530bc82154b790e7f97707fbe89dd82232508cf64"
+  ],
+  "opm/norne/opm-simulation-reference/flow_legacy/NORNE_ATW2013.EGRID": [
+    "https://raw.githubusercontent.com/OPM/opm-tests/2035476062f9c776687d679671f417fb1b5318c6/norne/opm-simulation-reference/flow_legacy/NORNE_ATW2013.EGRID",
+    "855fe50f77e75362bf1230076bcea7478851a35614fe5cbd70b470623e05321a"
+  ],
+  "opm/norne/opm-simulation-reference/flow_legacy/NORNE_ATW2013.INIT": [
+    "https://raw.githubusercontent.com/OPM/opm-tests/2035476062f9c776687d679671f417fb1b5318c6/norne/opm-simulation-reference/flow_legacy/NORNE_ATW2013.INIT",
+    "865977f6af929681f323d21e828c113ed4a57e0ed3ef19319ea947bad495e764"
+  ],
+  "norne_nohyst.tar.gz": [
+    "https://github.com/user-attachments/files/15952382/norne_nohyst.tar.gz",
+    "15643ff7976e1066efc86d575ad3d68b67601a5857ca0e2d6832f5bfd6fb5ca1"
+  ]
+}
